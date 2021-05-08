@@ -63,19 +63,48 @@ Example: If combining edges add their potential, and splitting edges distribute 
 
 ### Uniform Potential Fluctuations
 
-Instead of defining a potential-based flow, we can simply assume a uniform distribution of flow-driving potential along each vertex. 
+Instead of defining a potential-based flow, which requires storage of a potential state on an ill-defined set of foam edges, we can simply assume a uniform distribution of flow-driving potential along each vertex, which is "stateless". 
 
 This has a number of advantages:
+
 - Makes no additional assumptions about origins of potential sources and sinks
 - Does not require an initial condition
-- Does not struggle 
+- Does not struggle with storage of an ill-defined vertex potential state
+- Does not require imposing of constraints on some potential source / sink system
+- Allows the foam geometry to drive the flow more directly
+- The system is never dissipative
+
+By the branching rule we then "accumulate" flow along the vertices, corresponding to "the most likely path" that any flow would take should an arbitrary potential be imposed. This then corresponds to the intensity of the flow at that position, because any potential originating anywhere in the medium will end up at the accumulated position with a corresponding probability.
+
+An animation of the accumulated flow paths, starting from the "zeroth" step to the "hundredth" step (by the branching rule described below).
+
+![Animation of Accumulated Flow](https://github.com/weigert/DynamicFoam/blob/main/images/flowgif.gif)
+
+### Branching Rule
+
+The branching rule is defined simply by the minimum angle of the. This can be easily computed by maximizing the dot-product between the normalized vector of the current position and the next two positions:
+
+        //delaunator::Delaunator d;
+        //Edge eA, eB;
+
+	int tA = d.halfedges[eA]/3;							//Triangle A
+	int tB = d.halfedges[eB]/3;							//Triangle B
+
+	glm::vec2 dir = glm::normalize(centers[t1] - centers[t0]);
+	glm::vec2 dirA = glm::normalize(centers[tA] - centers[t1]);
+	glm::vec2 dirB = glm::normalize(centers[tB] - centers[t1]);
+
+	//Direct Select
+	if(glm::dot(dir, dirA) > glm::dot(dir, dirB)) pos = eA;
+	else pos = eB;
+
+Note that we use a delaunator-based half-edge structure to define the triangulation.
 
 ## Implementation
 
+To initialize the triangulation, the delaunay triangulation was computed using the [delaunator-cpp](https://github.com/delfrrr/delaunator-cpp) library, which is also used to recompute the triangulation once the points have been moved.
 
 ### Dynamics
-
-### Initial Condition
 
 ## Visualization
 
