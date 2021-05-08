@@ -71,7 +71,7 @@ This has a number of advantages:
 - Does not require an initial condition
 - Does not struggle with storage of an ill-defined vertex potential state
 - Does not require imposing of constraints on some potential source / sink system
-- Allows the foam geometry to drive the flow more directly
+- Allows the foam geometry to drive the flow more directly, cumulative flow is defined immediately for every geometry
 - The system is never dissipative
 
 By the branching rule we then "accumulate" flow along the vertices, corresponding to "the most likely path" that any flow would take should an arbitrary potential be imposed. This then corresponds to the intensity of the flow at that position, because any potential originating anywhere in the medium will end up at the accumulated position with a corresponding probability.
