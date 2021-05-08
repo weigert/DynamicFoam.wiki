@@ -37,7 +37,7 @@ To define a concept of flow, we determine two things:
 - Origin of the flow
 - Branching / propagation rule
 
-### Potential Flow
+#### Potential Flow
 To define an origin of the flow, we could consider imposing a "potential" on vertices of the foam for which we can then define a rule through which the potential propagates. This could be considered a system like an electric potential resulting in current, or a pressure / mass type system driving flow / flux by gradient.
 
 *Example Potential on Edges*:
@@ -61,7 +61,7 @@ This can be seen in the following animation:
 
 Example: If combining edges add their potential, and splitting edges distribute the potential evenly, this is again another dissipative system driving the system to approach a uniform potential distribution steady-state.
 
-### Uniform Potential Fluctuations
+#### Uniform Potential Fluctuations
 
 Instead of defining a potential-based flow, which requires storage of a potential state on an ill-defined set of foam edges, we can simply assume a uniform distribution of flow-driving potential along each vertex, which is "stateless". 
 
@@ -80,7 +80,7 @@ An animation of the accumulated flow paths, starting from the "zeroth" step to t
 
 ![Animation of Accumulated Flow](https://github.com/weigert/DynamicFoam/blob/main/images/flowgif.gif)
 
-### Branching Rule
+#### Branching Rule
 
 The branching rule is defined simply by the minimum angle of the flow. This can be easily computed by maximizing the dot-product between the normalized vector of the current position and the next two positions:
 
@@ -100,9 +100,7 @@ The branching rule is defined simply by the minimum angle of the flow. This can 
 
 Note that we use a delaunator-based half-edge structure to define the triangulation. [delaunator-cpp library](https://github.com/delfrrr/delaunator-cpp).
 
-
-
-### Dynamics
+Alternatively it would be possible to accumulate by splitting the flow proportionally along the edges based on the angle, but this would require additional normalization of (perhaps) the dot-product between [0, 1] and would be significantly more complex (and thereby expensive) algorithmically, because this would correspond to a binary tree-descent of depth K for each of N nodes.
 
 ## Visualization
 
