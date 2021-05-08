@@ -37,7 +37,6 @@ To define a concept of flow, we determine two things:
 - Origin of the flow
 - Branching / propagation rule
 
-
 ### Potential Flow
 To define an origin of the flow, we could consider imposing a "potential" on vertices of the foam for which we can then define a rule through which the potential propagates. This could be considered a system like an electric potential resulting in current, or a pressure / mass type system driving flow / flux by gradient.
 
@@ -54,8 +53,22 @@ There are a number of issues with an approach like this:
 
 The only reason the system would not be dissipative would be due to numerical instability oscillations / insufficiently small time-steps.
 
+An additional issue with this approach is that the motion of the foam intrinsically can lead to the creation and destruction of edges in a discontinuous manner. Defining a concept of potential conservation on a dynamic system like this is therefore *algorithmically complex* **and** *ill-defined*. 
+
+This can be seen in the following animation:
+
+![Animation of Moving Voronoi Cells](https://github.com/weigert/DynamicFoam/blob/main/images/foamgif.gif)
+
+Example: If combining edges add their potential, and splitting edges distribute the potential evenly, this is again another dissipative system driving the system to approach a uniform potential distribution steady-state.
+
 ### Uniform Potential Fluctuations
-Instead of defining 
+
+Instead of defining a potential-based flow, we can simply assume a uniform distribution of flow-driving potential along each vertex. 
+
+This has a number of advantages:
+- Makes no additional assumptions about origins of potential sources and sinks
+- Does not require an initial condition
+- Does not struggle 
 
 ## Implementation
 
