@@ -82,10 +82,10 @@ An animation of the accumulated flow paths, starting from the "zeroth" step to t
 
 ### Branching Rule
 
-The branching rule is defined simply by the minimum angle of the. This can be easily computed by maximizing the dot-product between the normalized vector of the current position and the next two positions:
+The branching rule is defined simply by the minimum angle of the flow. This can be easily computed by maximizing the dot-product between the normalized vector of the current position and the next two positions:
 
-        //delaunator::Delaunator d;
-        //Edge eA, eB;
+	//delaunator::Delaunator d;
+	//Edge eA, eB;
 
 	int tA = d.halfedges[eA]/3;							//Triangle A
 	int tB = d.halfedges[eB]/3;							//Triangle B
@@ -98,11 +98,11 @@ The branching rule is defined simply by the minimum angle of the. This can be ea
 	if(glm::dot(dir, dirA) > glm::dot(dir, dirB)) pos = eA;
 	else pos = eB;
 
-Note that we use a delaunator-based half-edge structure to define the triangulation.
+Note that we use a delaunator-based half-edge structure to define the triangulation. [delaunator-cpp library](https://github.com/delfrrr/delaunator-cpp).
 
 ## Implementation
 
-To initialize the triangulation, the delaunay triangulation was computed using the [delaunator-cpp](https://github.com/delfrrr/delaunator-cpp) library, which is also used to recompute the triangulation once the points have been moved.
+
 
 ### Dynamics
 
