@@ -6,19 +6,56 @@ This page is a description of this dynamic system implemented in the code.
 
 The idea is to describe an "exotic medium" on which we play a "zero-player game".
 
-The medium is a 2D region defined by a triangulation over a set of points. From this triangulation, we can define a "triangle center foam" by drawing vertices between the triangle centers of adjacent triangles. In principle, this foam can be determined by any choice of triangle centers.
+The medium is a 2D region defined by a triangulation over a set of points. From this triangulation, we can define a "triangle center foam" by drawing vertices between the triangle centers of adjacent triangles. In principle, this foam can be determined by any choice of triangle centers. [Encyclopedia of Triangle Centers](https://faculty.evansville.edu/ck6/encyclopedia/etc.html)
+
+*Example Triangulation:*
 
 ![Triangulation Example](https://github.com/weigert/DynamicFoam/blob/main/images/triangulation.png)
 
+*Circumcenter Foam:*
+
 ![Circumcenter Foam](https://github.com/weigert/DynamicFoam/blob/main/images/circumcenter.png)
+
+*Barycenter Foam:*
 
 ![Barycenter Foam](https://github.com/weigert/DynamicFoam/blob/main/images/barycenter.png)
 
+*Incenter Foam:*
+
 ![Incenter Foam](https://github.com/weigert/DynamicFoam/blob/main/images/incenter.png)
+
+Note that the circumcenter foam corresponds to a [voronoi tesselation](https://en.wikipedia.org/wiki/Voronoi_diagram) if the triangulation is the [delaunay triangulation[(https://en.wikipedia.org/wiki/Delaunay_triangulation) of a set of points in the plane (also called "dual graph").
 
 The goal is to define a concept of flow along the vertices of the foam (i.e.: between triangles in the triangulation) which in turn influences the size of the cells in the foam (i.e.: the size of the triangles). This leads to a dynamic coupling which allows the paths of the flow and the structure of the foam to change in time. 
 
 Depending on the definition of the flow rule and the coupling to the cell size, one gets different structural changes, oscillations and stability behavior.
+
+### Flow Concept
+
+To define a concept of flow, we determine two things:
+
+- Origin of the flow
+- Branching / propagation rule
+
+
+### Potential Flow
+To define an origin of the flow, we could consider imposing a "potential" on vertices of the foam for which we can then define a rule through which the potential propagates. This could be considered a system like an electric potential resulting in current, or a pressure / mass type system driving flow / flux by gradient.
+
+*Example Potential on Edges*:
+
+![Potential on Edges](https://github.com/weigert/DynamicFoam/blob/main/images/potential.jpg)
+
+There are a number of issues with an approach like this: 
+
+- The potential intrinsically tries to equilibriate by any sensible propagation rule. The numerical system is dissipative, i.e. approaches a uniform potential steady-state.
+- To avoid dissipation, we require the definition of potential *sinks* and *sources*. Defining these requires additional assumptions.
+- The dynamic source and sink rule needs to be appropriately balanced to guarantee mass / energy conservation, imposing a constraint on a possible source / sink generation rule. This requires a global coupling or careful design with no real justification.
+- An initial potential or initial sinks / sources need to be defined or the system won't "start". 
+
+The only reason the system would not be dissipative would be due to numerical instability oscillations / insufficiently small time-steps.
+
+### Uniform Potential Fluctuations
+Instead of defining 
 
 ## Implementation
 
