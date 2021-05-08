@@ -100,8 +100,6 @@ The branching rule is defined simply by the minimum angle of the flow. This can 
 
 Note that we use a delaunator-based half-edge structure to define the triangulation. [delaunator-cpp library](https://github.com/delfrrr/delaunator-cpp).
 
-## Implementation
-
 
 
 ### Dynamics
