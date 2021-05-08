@@ -102,6 +102,10 @@ Note that we use a delaunator-based half-edge structure to define the triangulat
 
 Alternatively it would be possible to accumulate by splitting the flow proportionally along the edges based on the angle, but this would require additional normalization of (perhaps) the dot-product between [0, 1] and would be significantly more complex (and thereby expensive) algorithmically, because this would correspond to a binary tree-descent of depth K for each of N nodes.
 
+### Results
+
+We note that under this binary switch branching rule, we can define a concept of "periodic orbits". As "particles" move through the medium with a discrete number of possible points and directions, they will eventually reach a point and direction which they have accessed before. This necessitates the existence of "periodic orbits", which can have different structures.
+
 ## Visualization
 
 ## Additional Comments
