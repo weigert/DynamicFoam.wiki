@@ -102,6 +102,20 @@ Note that we use a delaunator-based half-edge structure to define the triangulat
 
 Alternatively it would be possible to accumulate by splitting the flow proportionally along the edges based on the angle, but this would require additional normalization of (perhaps) the dot-product between [0, 1] and would be significantly more complex (and thereby expensive) algorithmically, because this would correspond to a binary tree-descent of depth K for each of N nodes.
 
+#### Foam Shape Coupling
+
+With the cumulative flow at every vertex defined, the goal is to couple it back into the structure of the foam.
+
+To do this, we observe the relationship between the triangulation geometry and the foam vertex geometry:
+
+![Example Foam Structure](https://github.com/weigert/DynamicFoam/blob/main/images/foam.png)
+
+We note that the foam vertices between triangles, connecting the centers of cells, are (almost) perpendicular to the triangle vertices themselves. We can therefore use the amount of flow to attract or repel the foam centers, using the rate of flow.
+
+This is done using an "equilibrium model" based approach, which means that the distance between cells is approached via linearization around a theoretical steady-state at every time-step.
+
+Note that the centers can be pulled on from all directions simultaneously, which can lead to a size stabilization.
+
 ### Results
 
 We note that under this binary switch branching rule, we can define a concept of "periodic orbits". As "particles" move through the medium with a discrete number of possible points and directions, they will eventually reach a point and direction which they have accessed before. This necessitates the existence of "periodic orbits", which can have different structures.
