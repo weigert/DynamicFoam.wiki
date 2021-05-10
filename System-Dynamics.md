@@ -110,11 +110,29 @@ To do this, we observe the relationship between the triangulation geometry and t
 
 ![Example Foam Structure](https://github.com/weigert/DynamicFoam/blob/main/images/foam.png)
 
-We note that the foam vertices between triangles, connecting the centers of cells, are (almost) perpendicular to the triangle vertices themselves. We can therefore use the amount of flow to attract or repel the foam centers, using the rate of flow.
+We note that the foam vertices between triangles, connecting the centers of cells, are (almost) perpendicular to the triangle vertices themselves. We can therefore use the amount of flow to attract or repel the foam centers perpendicularly to the direction of flow, using the rate of flow.
 
-This is done using an "equilibrium model" based approach, which means that the distance between cells is approached via linearization around a theoretical steady-state at every time-step.
+This is done using an "equilibrium model" based approach, which means that the distance between cells is iterated via linearization around a theoretical steady-state at every time-step.
 
-Note that the centers can be pulled on from all directions simultaneously, which can lead to a size stabilization.
+Note that the centers can be pulled on from all directions simultaneously, which leads to a size stabilization.
+
+The define an attraction or repulsion rule as an equilibrium model, we simply use a discretized form of a continuous differential equation describing a linearized approach of the distance perpendicular to the flow `x` to a theoretical steady state `f(v)` with some rate `k`, where `v` is proportional the flow along a vertex:
+
+	dx/dt = k(x-f(v))
+
+*Note: The distance x can be visualized as the distance between points **B** and **D** in the graphic above.* 
+
+This is discretized in time-steps using the simple forward-euler approach:
+
+	x_{i+1} = x_{i} + dt*k(x_{i}-f(v_{i}))
+
+giving us a linearized approach to the steady-state f(v).
+
+We can define a repulsive rule by having the distance f(v) increase monotonically with the amount of flow, or an attractive rule by having the distance decrease monotonically with the flow. Alternatively, we can define f(v) to be constant / independent of the flow rate. 
+
+The exact form of f(v) would theoretically be given by some other dynamic law set to steady-state, but without further assumptions we simply assume an increasing, decreasing or constant form.
+
+Finally, we use this iterate the positions of the points defining our triangulation, which can then be recomputed and thus the foam "reconnects". The optimal paths of flow thus change, and the system's dynamics are defined.
 
 ### Results
 
