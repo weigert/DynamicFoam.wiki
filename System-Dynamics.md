@@ -134,12 +134,48 @@ The exact form of f(v) would theoretically be given by some other dynamic law se
 
 Finally, we use this iterate the positions of the points defining our triangulation, which can then be recomputed and thus the foam "reconnects". The optimal paths of flow thus change, and the system's dynamics are defined.
 
+## Visualization
+
+The system was given an additional number of parameters to tune the simulation:
+
+	Energy: The approach rate factor k. This leads to a more violent / fast approach towards the equilibrium distances, faster foam reconnection, etc.
+
+	Criticality: The amount of steps that flow is accumulated for before it is considered negligible. This determines how to scale the flow
+	along each vertex scales relative to the flow of other vertices. A high criticality means that f(v) scales more strongly for more flow,
+	while a low criticality means that each vertex is considered more equal.
+
+	Scale: Determines a scaling factor for f(v) in general, mainly scales the geometry of the visualization. Lowering the scale leads to a
+	simultaneous shrinking of all vertices, i.e. the system becomes compressed, and the cells become more "round", while raising the scale
+	makes the system "uncompressed" and therefore the system begins to expand, like a "balloon".
+
+Additionally, all colors in the visualization can be adapted for your aesthetic choice.
+
+Triangle areas can be colored according to their relative area. Coloring the foam cells themselves is not as trivial, particularly because only the circumcenter foam has the elegant rule of corresponding to the projection of conic intersections in 3D onto the 2D plane. For all other triangle center foams, computation of the foam regions is more computationally involved and requires defining polygons.
+
 ### Results
+
+#### Existence of Periodic Orbits
 
 We note that under this binary switch branching rule, we can define a concept of "periodic orbits". As "particles" move through the medium with a discrete number of possible points and directions, they will eventually reach a point and direction which they have accessed before. This necessitates the existence of "periodic orbits", which can have different structures.
 
-## Visualization
+#### Resemblance of Dynamic Reaction Diffusion Systems
+
+Utilizing a constant dynamic rule, i.e. `f(v) = const.`, under allowing the foam to reconnect we observe that the patterns of the edges and the points strongly resembles reaction diffusion patterns.
+
+#### Stable Chaos
+
+The introduction of the linearized growth rule perpendicular to the directions of flow leads to chaotic but stable oscillations in the foam structure with distinctly recognizable features / patterns, without divergence! This is an interesting property of the dynamic system itself, and does not necessarily hold true for every possible coupling of the flow to the geometry. For instance, using the flow to "push away" cell centers at the end of the flow leads to immediate divergence of the system.
 
 ## Additional Comments
 
-This is potentially extendable to 3D.
+This is potentially extensible to 3D, but requires additional considerations. The 3D equivalent of a vertex between foam cells would be a plane, but there are also intersections of planes. 
+
+- Would the flow be defined on the edges of the plane? What would that look like?
+- Would the flow only be defined on vertices 
+
+Additionally, there are questions about the coupling to the foam geometry:
+
+- Would you define the foam as a set of points, use the delaunay-triangulation of simplices (i.e. 4D convex hull of a hyperparaboloid), then operate on the distances between points as your iterative rule?
+- Alternatively use a laguerre tesselation (i.e. weighted voronoi tesselation), but this ignores directedness of flow relative to the center
+
+Making this fast and scalable is very non-trivial.
