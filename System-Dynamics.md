@@ -171,7 +171,7 @@ The introduction of the linearized growth rule perpendicular to the directions o
 This is potentially extensible to 3D, but requires additional considerations. The 3D equivalent of a vertex between foam cells would be a plane, but there are also intersections of planes. 
 
 - Would the flow be defined on the edges of the plane? What would that look like?
-- Would the flow only be defined on vertices 
+- Would the flow only be defined on vertices (i.e. plane intersections)? Why?
 
 Additionally, there are questions about the coupling to the foam geometry:
 
