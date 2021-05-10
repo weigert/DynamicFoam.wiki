@@ -1,1 +1,1 @@
-Welcome to the DynamicFoam wiki!
+[Proceed to System Dynamics](https://github.com/weigert/DynamicFoam/wiki/System-Dynamics)
